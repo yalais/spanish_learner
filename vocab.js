@@ -3,6 +3,7 @@
 // Wörter, die in Kolumbien anders heissen (carro statt coche, celular statt móvil, ustedes statt vosotros),
 // sind ersetzt, typisch kolumbianische Alltagswörter (chévere, plata, tinto, ahorita …) ergänzt.
 // Die Reihenfolge ist die Lernreihenfolge: Position 1–100 = Stufe 1 usw.
+// Ab Position 1001: Zusatzwörter (aus Instagram-Reels), eigene Stufe «Zusatz».
 // Zeile: Spanisch|Deutsch|Wortart|Hinweis Kolumbien (optional, sonst leer)|Beispielsatz|Übersetzung
 // Wortart: v Verb · n Nomen · a Adjektiv · d Adverb · f kleines Wort (Artikel, Pronomen, Präposition, Bindewort) · x Ausdruck · z Zahl
 // Nomen mit Artikel (zeigt das Geschlecht). Mehrere Formen mit « / » trennen, z.B. «el / la».
@@ -1007,4 +1008,28 @@ septiembre|September|n||Llegué a Bogotá en septiembre.|Ich bin im September in
 octubre|Oktober|n||En octubre llueve bastante en Bogotá.|Im Oktober regnet es in Bogotá ziemlich viel.
 noviembre|November|n||En noviembre hay muchos festivos.|Im November gibt es viele Feiertage.
 diciembre|Dezember|n||En diciembre comemos buñuelos y natilla.|Im Dezember essen wir Käsekugeln und Natilla.
+avisar|Bescheid sagen|v|Avísame = sag mir Bescheid. Te aviso = ich sage dir Bescheid.|Te aviso cuando llegue a la casa.|Ich sage dir Bescheid, wenn ich zu Hause bin.
+recomendar|empfehlen|v||¿Qué me recomiendas probar?|Was empfiehlst du mir zum Probieren?
+consentir|verwöhnen, umsorgen|v|In Kolumbien sehr häufig unter Paaren und in der Familie.|Hoy te voy a consentir.|Heute verwöhne ich dich.
+amanecer|aufwachen; Tag werden|v|¿Cómo amaneciste? = Guten Morgen, wie geht es dir? Typisch kolumbianisch.|¿Cómo amaneciste, mi amor?|Wie bist du aufgewacht, mein Schatz?
+provocar|Lust machen; verursachen|v|Kolumbianisch statt «me apetece»: ¿Qué te provoca? = Worauf hast du Lust?|¿Te provoca un tinto?|Hast du Lust auf einen Kaffee?
+soler|gewöhnlich tun|v|Nur mit Infinitiv: suelo = ich … gewöhnlich, solía = früher … ich gewöhnlich.|Yo solía jugar fútbol los domingos.|Früher spielte ich sonntags immer Fussball.
+evitar|vermeiden|v|No puedo evitar + Infinitiv = ich kann nicht anders als …|No puedo evitar reírme con ese video.|Bei diesem Video muss ich einfach lachen.
+acostumbrarse|sich gewöhnen|v|acostumbrarse a + Infinitiv oder Nomen|Me estoy acostumbrando a madrugar.|Ich gewöhne mich daran, früh aufzustehen.
+echar|werfen|v|echar una mano = helfen, echar un vistazo = einen Blick werfen|¿Me echas una mano con la maleta?|Hilfst du mir mit dem Koffer?
+hacer falta|fehlen|x|Me haces falta = du fehlst mir, tiefer als «te extraño».|Me haces mucha falta cuando no estás.|Du fehlst mir sehr, wenn du nicht da bist.
+llevarse bien|sich gut verstehen|x||Me llevo muy bien con tu hermana.|Ich verstehe mich sehr gut mit deiner Schwester.
+salir adelante|es schaffen, vorwärtskommen|x||Con esfuerzo vamos a salir adelante.|Mit Einsatz werden wir es schaffen.
+a punto de|kurz davor|x|estar a punto de + Infinitiv|Estoy a punto de salir.|Ich bin kurz davor loszugehen.
+mi vida|mein Schatz|x|Sehr häufiger Kosename in Kolumbien, ebenso mi amor und mi cielo.|Buenos días, mi vida.|Guten Morgen, mein Schatz.
+la sonrisa|Lächeln|n||Me encanta tu sonrisa.|Ich liebe dein Lächeln.
+la risa|Lachen|n|dar risa = zum Lachen bringen|Ese video me da mucha risa.|Dieses Video bringt mich sehr zum Lachen.
+el afán|Eile|n|Kolumbianisch statt «la prisa»: Tengo afán = ich habe es eilig.|Lo siento, tengo afán.|Tut mir leid, ich habe es eilig.
+el abrazo|Umarmung|n|Am Ende von Nachrichten: Un abrazo.|Te mando un abrazo grande.|Ich schicke dir eine grosse Umarmung.
+el beso|Kuss|n||Dame un beso antes de irte.|Gib mir einen Kuss, bevor du gehst.
+la dirección|Adresse; Richtung|n|Falscher Freund: meist «Adresse».|¿Me mandas tu dirección?|Schickst du mir deine Adresse?
+despierto|wach|a||¿Ya estás despierta?|Bist du schon wach?
+perdido|verlaufen, verloren|a|Estoy perdido = ich habe mich verlaufen (als Frau: perdida).|Creo que estoy perdido.|Ich glaube, ich habe mich verlaufen.
+gracioso|lustig|a|Falscher Freund: nicht «gnädig».|Tu amigo es muy gracioso.|Dein Freund ist sehr lustig.
+embarazada|schwanger|a|Falscher Freund: nicht «peinlich» (das ist «qué pena»).|Mi prima está embarazada.|Meine Cousine ist schwanger.
 `;
