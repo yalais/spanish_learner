@@ -295,6 +295,7 @@ body.cover .card td.shown::after{display:none}
       <button data-s="pron" aria-pressed="false">Pronomen &amp; Präpositionen</button>
       <button data-s="zeit" aria-pressed="false">Zeitformen</button>
       <button data-s="chunk" aria-pressed="false">Chunks</button>
+      <button data-s="kol" aria-pressed="false">Kolumbien</button>
     </div>
     <div class="seg" id="tenses" aria-label="Zeitform"></div>
     <button class="btn" id="coverBtn" aria-pressed="false">Formen verdecken</button>
@@ -655,6 +656,30 @@ body.cover .card td.shown::after{display:none}
       <div><b><span class="n">7</span>Kosenamen</b><i>mi amor</i>, <i>mi vida</i>, <i>mi cielo</i> gehen immer. <i>gordo / gordita</i> heisst «Schatz» und hat nichts mit dem Gewicht zu tun, aber nimm es erst, wenn sie es selbst benutzt. Mit <i>-ito / -ita</i> klingt alles zärtlicher: <i>loquito</i>, <i>cansadita</i>.</div>
     </div>
   </section>
+
+  <!-- ===================== KOLUMBIEN ===================== -->
+  <section class="sec" id="secKol" aria-labelledby="kh" hidden>
+    <div>
+      <h2 class="sech" id="kh">Kolumbien: bei Giulianas Familie</h2>
+      <p class="lead">Grundsätze zum Auswendiglernen, die dich auffangen, wenn du nicht weiterweisst. <b>Salvavidas</b> (nachfragen, Zeit gewinnen, umschreiben), <b>Mi historia</b> (wer du bist und warum du Spanisch lernst), <b>Patrones</b> (Satzmuster zum Bestellen, Planen, Meinung sagen, Vorschlagen und Erzählen) und <b>En familia</b> (am Tisch und als Gast im Haus). Zur Familie in der <i>usted</i>-Form, zu Giuliana in der <i>tú</i>-Form. Fang mit den Salvavidas an.</p>
+    </div>
+
+    <section class="quiz" id="kolQuiz" aria-label="Für Kolumbien üben"></section>
+
+    <nav class="subnav" aria-label="Inhalt" id="knav"></nav>
+
+    <div id="kthemes" class="sec"></div>
+
+    <h3 class="sub" id="k-tipps">Gut zu wissen</h3>
+    <div class="tips">
+      <div><b><span class="n">1</span>Salvavidas zuerst</b>Lerne die Rettungsanker, bis sie von allein kommen. Mit <i>Perdón, no entendí</i>, <i>¿Puede hablar más despacio?</i> und <i>No sé cómo se dice</i> rettest du jedes Gespräch, auch wenn sonst nichts mehr geht.</div>
+      <div><b><span class="n">2</span>usted und tú</b>Zur Familie in Bogotá sagst du <i>usted</i>, zu Giuliana <i>tú</i>. Bieten dir die Eltern das Du an (<i>tutéame</i> = sag du zu mir), wechselst du. Für alle zusammen immer <i>ustedes</i>.</div>
+      <div><b><span class="n">3</span>Umschreiben statt schweigen</b>Fehlt ein Wort, beschreib es: <i>Es una cosa para…</i> (ein Ding zum…), <i>Es como…</i> (es ist wie…), <i>Es lo contrario de…</i> (das Gegenteil von…). Oder zeig drauf: <i>¿Cómo se dice esto?</i></div>
+      <div><b><span class="n">4</span>Spanien oder Kolumbien?</b>Viele Muster aus Lernvideos sind aus Spanien. In Kolumbien sagt man <i>¿Me regala…?</i> statt <i>¿Me pones…?</i>, <i>¿Te provoca…?</i> statt <i>¿Te apetece…?</i> und <i>¡Listo!</i> oder <i>¡Dale!</i> statt <i>¡Vale!</i></div>
+      <div><b><span class="n">5</span>Muster sind Baukästen</b>Ein Muster wie <i>tengo que</i> + Infinitiv lernst du einmal und tauschst nur das Verb: <i>tengo que irme</i>, <i>tengo que llamar</i>, <i>tengo que descansar</i>. So wird aus fünf Mustern ein ganzes Gespräch.</div>
+      <div><b><span class="n">6</span>Fehler sind willkommen</b>Kolumbianer freuen sich riesig, wenn du es versuchst. Ein Satz mit Fehler bringt mehr als ein perfekter, den du nicht sagst. Und nach jedem Kompliment: <i>Gracias, todavía me falta mucho.</i></div>
+    </div>
+  </section>
 </div>
 
 <script src="vocab.js"></script>
@@ -827,7 +852,7 @@ showReg("llegar");
 
 // Bereich wechseln
 const secs=document.getElementById("secs"),secReg=document.getElementById("secReg"),secIrr=document.getElementById("secIrr");
-const SECS={reg:"secReg",irr:"secIrr",satz:"secSatz",vocab:"secVocab",pron:"secPron",zeit:"secZeit",chunk:"secChunk"};
+const SECS={reg:"secReg",irr:"secIrr",satz:"secSatz",vocab:"secVocab",pron:"secPron",zeit:"secZeit",chunk:"secChunk",kol:"secKol"};
 function showSec(s){
   secs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));
   Object.entries(SECS).forEach(([k,id])=>document.getElementById(id).hidden=k!==s);
@@ -2385,32 +2410,36 @@ const CHUNKS=[{id:"dia",name:"Mi día",de:"Vom Tag erzählen und reagieren",grou
   ["Tu novia","Tú también. Y esta noche te voy a consentir.","Du auch. Und heute Abend verwöhne ich dich."]],
   gloss:"<b>gordo</b> = Schatz (liebevoll) · <b>oye</b> = hör mal · <b>como a las siete</b> = so gegen sieben · <b>cuando salga</b> = wenn ich rauskomme (Subjuntivo) · <b>conocerlas</b> = sie kennenlernen"}
 }];
-const CALL=[],CGROUPS=[];
-CHUNKS.forEach(t=>t.groups.forEach(g=>{const key=t.id+"-"+g.id;
-  CGROUPS.push([key,CHUNKS.length>1?`${t.name}: ${g.name}`:g.name]);
-  g.items.forEach(x=>CALL.push({...x,key,gname:g.name,h:g.h}));}));
+// Themen in eine flache Liste (für die Übungen) und die Gruppenauswahl umwandeln
+function flatChunks(T){const all=[],groups=[];
+  T.forEach(t=>t.groups.forEach(g=>{const key=t.id+"-"+g.id;
+    groups.push([key,T.length>1?`${t.name}: ${g.name}`:g.name]);
+    g.items.forEach(x=>all.push({...x,key,gname:g.name,h:g.h}));}));
+  return {all,groups};}
+const {all:CALL,groups:CGROUPS}=flatChunks(CHUNKS);
 const TLAB={pres:"Presente",indef:"Indefinido",imperf:"Imperfecto",ira:"ir a + Infinitiv",prog:"estar + Gerundio"};
-const cNotes=x=>(x.g?`<span class="gn"><a class="tl" href="#${x.g[0]}">${TLAB[x.g[0]]}</a>: ${x.g[1]}</span>`:"")+(x.co?`<span class="gn"><b>Kolumbien:</b> ${x.co}</span>`:"");
+const cNotes=x=>(x.pat?`<span class="gn"><b>Muster:</b> ${x.pat}</span>`:"")+(x.g?`<span class="gn"><a class="tl" href="#${x.g[0]}">${TLAB[x.g[0]]}</a>: ${x.g[1]}</span>`:"")+(x.co?`<span class="gn"><b>Kolumbien:</b> ${x.co}</span>`:"");
 
-// Themen: Listen und Musterdialog pro Thema, dazu das Inhaltsverzeichnis
-{const nav=document.getElementById("cnav"),box=document.getElementById("cthemes");
+// Themen: Listen und Musterdialog pro Thema, dazu das Inhaltsverzeichnis.
+// pre = Präfix der Sprungmarken, quiz und tips = ids der Übung und von «Gut zu wissen».
+function renderThemes(T,all,{nav:navId,box:boxId,pre,quiz,tips}){const nav=document.getElementById(navId),box=document.getElementById(boxId);
 const core=s=>s.replace(/^[¿¡]+/,"").replace(/[?!.]+$/,"");
-const cores=[...new Set(CALL.map(x=>core(x.es)))].sort((a,b)=>b.length-a.length);
+const cores=[...new Set(all.map(x=>core(x.es)))].sort((a,b)=>b.length-a.length);
 const re=new RegExp("(^|[^\\p{L}])("+cores.map(escRe).join("|")+")(?![\\p{L}])","giu");
-let links=`<a href="#chunkQuiz">Üben</a>`;
-CHUNKS.forEach(t=>{
-  links+=`<a href="#c-${t.id}">${t.name}</a>`+(t.dialog?`<a href="#c-dialogo-${t.id}">Dialog: ${t.name}</a>`:"");
+let links=`<a href="#${quiz}">Üben</a>`;
+T.forEach(t=>{
+  links+=`<a href="#${pre}-${t.id}">${t.name}</a>`+(t.dialog?`<a href="#${pre}-dialogo-${t.id}">Dialog: ${t.name}</a>`:"");
   const sec=document.createElement("div");sec.className="sec";
-  sec.innerHTML=`<h3 class="sub" id="c-${t.id}">${t.name} <span style="font-family:var(--body);font-weight:400;font-size:15px;color:var(--muted)">${t.de||""}</span></h3><div class="vgrid"></div>`;
+  sec.innerHTML=`<h3 class="sub" id="${pre}-${t.id}">${t.name} <span style="font-family:var(--body);font-weight:400;font-size:15px;color:var(--muted)">${t.de||""}</span></h3><div class="vgrid"></div>`;
   const grid=sec.querySelector(".vgrid");
   t.groups.forEach(g=>{
-    const el=document.createElement("article");el.className="card";el.id=`c-${t.id}-${g.id}`;el.style.setProperty("--h",g.h);
+    const el=document.createElement("article");el.className="card";el.id=`${pre}-${t.id}-${g.id}`;el.style.setProperty("--h",g.h);
     let h=`<header><h2>${g.name}</h2><span class="de">${g.de}</span><span class="forms">${g.items.length} Chunks</span></header><div class="tbl"><table><thead><tr><th style="padding-left:16px">Chunk</th><th>Deutsch</th><th>Beispiel</th></tr></thead><tbody>`;
     g.items.forEach(x=>h+=`<tr><td class="ces" style="padding-left:16px"><span class="f">${x.es}${cNotes(x)}</span></td><td class="wde">${x.de}</td><td class="exs"><span class="f">${x.ex}<small>${x.exde}</small></span></td></tr>`);
     el.innerHTML=h+`</tbody></table></div>`;grid.appendChild(el);
   });
   if(t.dialog){const d=t.dialog,dl=document.createElement("div");
-    dl.innerHTML=`<h3 class="sub" id="c-dialogo-${t.id}" style="margin-bottom:10px">Musterdialog: ${d.title}</h3><p class="subp" style="margin-bottom:12px">Farbig markiert sind die Chunks aus den Listen.</p>`+
+    dl.innerHTML=`<h3 class="sub" id="${pre}-dialogo-${t.id}" style="margin-bottom:10px">Musterdialog: ${d.title}</h3><p class="subp" style="margin-bottom:12px">Farbig markiert sind die Chunks aus den Listen.</p>`+
       `<div class="dlg"><div class="dlghead"><span>${d.title}</span><button class="btn" type="button" aria-pressed="true">Deutsch anzeigen</button></div>`+
       d.lines.map(([who,es,de])=>`<div class="dl${who===d.me?" me":""}"><span class="who">${who}</span><span class="es">${es.replace(re,"$1<mark>$2</mark>")}</span><span class="de">${de}</span></div>`).join("")+
       `<p class="gloss">${d.gloss}</p></div>`;
@@ -2419,12 +2448,16 @@ CHUNKS.forEach(t=>{
     sec.appendChild(dl);}
   box.appendChild(sec);
 });
-nav.innerHTML=links+`<a href="#c-tipps">Gut zu wissen</a>`;}
+nav.innerHTML=links+`<a href="#${tips}">Gut zu wissen</a>`;}
+renderThemes(CHUNKS,CALL,{nav:"cnav",box:"cthemes",pre:"c",quiz:"chunkQuiz",tips:"c-tipps"});
 
-// Chunks üben: fünf Übungsarten mit gemeinsamem Lernstand
-(function(){
-  const el=document.getElementById("chunkQuiz");
-  el.innerHTML=`<h3>Chunks üben</h3>
+// Satz bauen: Wörter ohne Satzzeichen, klein geschrieben (ausser Namen)
+const NAMES=new Set(["Suiza","Bogotá","Carlos","Rosa","Zúrich","Usaquén","TransMilenio","Jorge","Girardot","Colombia","Suba","Villa","Leyva","Zona","G","Giuliana","Monserrate"]);
+// Chunks üben: fünf Übungsarten mit gemeinsamem Lernstand. Wird für jede Chunk-Sammlung einmal aufgerufen
+// (qid, selKey, modeKey: eigener Lernstand und eigene Einstellungen pro Sammlung).
+function chunkQuiz({id,all:CALL,groups:CGROUPS,qid,selKey,modeKey,title}){
+  const el=document.getElementById(id);
+  el.innerHTML=`<h3>${title}</h3>
   <div class="seg" data-mode aria-label="Übungsart"></div>
   <div class="qline"></div>
   <div class="opts copts"></div>
@@ -2438,19 +2471,18 @@ nav.innerHTML=links+`<a href="#c-tipps">Gut zu wissen</a>`;}
   const q=c=>el.querySelector(c);
   const qline=q(".qline"),opts=q(".copts"),bau=q(".bau"),ans=q(".bau-ans"),pool=q(".bau-pool"),res=q(".res"),fb=q(".fb"),sc=q(".score");
   const form=q(".cw"),inp=q(".cw input"),acc=q(".cw-acc");
-  const sel=loadSel("chunkQuizSel",{g:CGROUPS.map(g=>g[0])});
+  const sel=loadSel(selKey,{g:CGROUPS.map(g=>g[0])});
   const MODES=[["de","Deutsch → Spanisch"],["gap","Lückensatz"],["re","Reagieren"],["bau","Satz bauen"],["write","Schreiben"]];
-  let mode="de";try{const m=localStorage.getItem("chunkMode");if(MODES.some(x=>x[0]===m))mode=m;}catch(e){}
+  let mode="de";try{const m=localStorage.getItem(modeKey);if(MODES.some(x=>x[0]===m))mode=m;}catch(e){}
   let c=null,src=null,answered=false,answeredAt=0,ok=0,tot=0,timer=0;
   // Ein zweites Enter direkt nach dem Prüfen (Tastenwiederholung, Wortvorschläge, Akzent-Eingabe) springt nicht gleich weiter
   const tooSoon=()=>Date.now()-answeredAt<800;
   const WAIT=4000,WAIT_ACC=7000; // gleich wie bei den 1000 Wörtern
   const later=ms=>{clearTimeout(timer);timer=setTimeout(next,ms);};
-  // Satz bauen: Wörter ohne Satzzeichen, klein geschrieben (ausser Namen). Kurze Chunks werden mit dem Beispielsatz geübt.
-  const NAMES=new Set(["Suiza","Bogotá","Carlos","Rosa","Zúrich","Usaquén","TransMilenio","Jorge","Girardot","Colombia","Suba","Villa","Leyva","Zona","G"]);
+  // Satz bauen: kurze Chunks werden mit dem Beispielsatz geübt
   const tok=s=>s.split(/\s+/).map(w=>w.replace(/[¿?¡!.,:;«»—…"]/g,"")).filter(Boolean).map(w=>NAMES.has(w)?w:w.toLowerCase());
   const bauSrc=x=>{const t=tok(x.es);return t.length>=3?{s:x.es,de:x.de,t}:{s:x.ex,de:x.exde,t:tok(x.ex)};};
-  const deck=makeDeck("chunk",()=>{const p=CALL.filter(x=>sel.g.includes(x.key));
+  const deck=makeDeck(qid,()=>{const p=CALL.filter(x=>sel.g.includes(x.key));
     return mode==="gap"?p.filter(x=>x.gap):mode==="re"?p.filter(x=>x.re):p;},x=>`${mode}|${x.es}`);
   const chip=(x,t)=>`<span class="chip v" style="background:hsl(${x.h} var(--head-s) var(--head-l))">${x.gname}</span>`+(t?`<span class="chip">${t}</span>`:"");
   const score=()=>sc.textContent=`${ok} von ${tot} richtig`;
@@ -2533,16 +2565,263 @@ nav.innerHTML=links+`<a href="#c-tipps">Gut zu wissen</a>`;}
   }
   const ms=q("[data-mode]");
   MODES.forEach(([k,n])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.dataset.k=k;b.setAttribute("aria-pressed",k===mode);
-    b.onclick=()=>{mode=k;try{localStorage.setItem("chunkMode",k);}catch(e){}
+    b.onclick=()=>{mode=k;try{localStorage.setItem(modeKey,k);}catch(e){}
       ms.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k));deck.reset();next();};ms.appendChild(b);});
   q("[data-skip]").onclick=next;
   // Enter nach beantworteter Frage: sofort weiter
   document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!answered||!el.offsetParent||e.target===inp)return;
     const t=e.target;if(t!==document.body&&!el.contains(t))return;e.preventDefault();if(e.repeat||tooSoon())return;next();});
-  addPicks(el,"chunkQuizSel",sel,[["Gruppen","g",CGROUPS]]);
+  addPicks(el,selKey,sel,[["Gruppen","g",CGROUPS]]);
   deck.mount(el);
   next();
-})();
+}
+chunkQuiz({id:"chunkQuiz",all:CALL,groups:CGROUPS,qid:"chunk",selKey:"chunkQuizSel",modeKey:"chunkMode",title:"Chunks üben"});
+
+/* ===================== KOLUMBIEN ===================== */
+// Vorbereitung auf den Aufenthalt bei Giulianas Familie. Gleiches Format wie CHUNKS, dazu:
+//  pat        Satzmuster, das man mit anderen Wörtern wiederverwenden kann
+// Zur Familie usted, zu Giuliana tú.
+const KOL=[{id:"salva",name:"Salvavidas",de:"Rettungsanker, wenn du nicht weiterweisst",groups:[
+ {id:"entender",name:"Nicht verstanden",de:"Nachfragen statt nicken",h:0,items:[
+  {es:"Perdón, no entendí.",de:"Entschuldigung, ich habe nicht verstanden.",ex:"Perdón, no entendí. ¿Me lo puede repetir?",exde:"Entschuldigung, ich habe nicht verstanden. Können Sie es wiederholen?",
+   g:["indef","<b>entendí</b> = ich habe verstanden. Indefinido, yo-Form auf <b>-í</b>."],co:"Statt <i>¿Qué?</i> fragt man höflich <i>¿Cómo?</i> oder <i>¿Perdón?</i>",
+   gap:["entendí",["entendió","entendiste","entender"]],re:["","","Die Abuela hat dir schnell etwas erzählt und du hast kein Wort verstanden.",["¡Qué rico!","Tuve que trabajar mucho antes del viaje.","Ya estoy lleno, gracias."]]},
+  {es:"¿Me lo puede repetir, por favor?",de:"Können Sie es mir bitte wiederholen?",ex:"Perdón, ¿me lo puede repetir, por favor? Todavía estoy aprendiendo.",exde:"Entschuldigung, können Sie es mir bitte wiederholen? Ich lerne noch.",
+   co:"Zu Giuliana (tú): <i>¿Me lo repites?</i>",
+   gap:["repetir",["repite","repetí","repita"]],re:["","","Der Papá hat dich etwas gefragt, aber du hast nur die Hälfte verstanden.",["Me siento como en casa.","¡Por la familia!","Me encantó."]]},
+  {es:"¿Puede hablar más despacio, por favor?",de:"Können Sie bitte langsamer sprechen?",ex:"Perdón, ¿puede hablar más despacio, por favor? Mi español es un poquito lento.",exde:"Entschuldigung, können Sie bitte langsamer sprechen? Mein Spanisch ist noch etwas langsam.",
+   co:"<i>despacio</i> = langsam. Mit <i>un poquito</i> klingt alles freundlicher.",
+   gap:["despacio",["rápido","pronto","tarde"]],re:["","","Der Tío erzählt begeistert eine Geschichte, aber viel zu schnell.",["¿Me pasa la sal, por favor?","Soy de Suiza.","Que descanse."]]},
+  {es:"¿Qué significa «chévere»?",de:"Was bedeutet «chévere»?",ex:"—¡Qué chévere que vino! —Perdón, ¿qué significa «chévere»?",exde:"«Wie toll, dass Sie gekommen sind!» «Entschuldigung, was bedeutet ‹chévere›?»",
+   pat:"¿Qué significa …? = Was bedeutet …?",co:"<i>chévere</i> = super, toll. Hörst du in Kolumbien ständig.",
+   gap:["significa",["significo","signifiqué","sabe"]],re:["","","Alle sagen ständig ein Wort, das du nicht kennst.",["Con permiso.","Me encanta Colombia.","¿Le ayudo con algo?"]]},
+  {es:"¿Cómo se dice esto en español?",de:"Wie sagt man das auf Spanisch?",ex:"—Perdón, ¿cómo se dice esto en español? —Cuchara. —¡Ah, cuchara!",exde:"«Entschuldigung, wie sagt man das auf Spanisch?» «Löffel.» «Ah, Löffel!»",
+   pat:"¿Cómo se dice … en español? = Wie sagt man … auf Spanisch?",co:"Funktioniert auch mit einem deutschen Wort: <i>¿Cómo se dice «Löffel» en español?</i>",
+   gap:["dice",["digo","dijo","dices"]],re:["","","Du zeigst auf etwas am Tisch und kennst das Wort nicht.",["Tiene razón.","Ayer fui a Monserrate.","Que descanse."]]},
+  {es:"¿Cómo así?",de:"Wie meinen Sie das? / Wie bitte?",ex:"—Mañana salimos a las cuatro de la mañana. —¿Cómo así? ¿Tan temprano?",exde:"«Morgen fahren wir um vier Uhr früh los.» «Wie bitte? So früh?»",
+   co:"Sehr kolumbianisch: wenn man etwas nicht versteht oder überrascht ist.",
+   gap:["así",["allá","acá","ahí"]],re:["El papá","Mañana salimos a las cuatro de la mañana.","Morgen fahren wir um vier Uhr früh los.",["Con mucho gusto.","Ya estoy lleno, gracias.","Para mí, un ajiaco, por favor."]]}
+ ]},
+ {id:"decir",name:"Nicht gewusst",de:"Zeit gewinnen, umschreiben, Hilfe holen",h:15,items:[
+  {es:"Todavía estoy aprendiendo.",de:"Ich lerne noch.",ex:"Perdón por los errores, todavía estoy aprendiendo.",exde:"Entschuldigung für die Fehler, ich lerne noch.",
+   co:"Zaubersatz: Danach sind alle geduldig und helfen dir gern.",
+   gap:["aprendiendo",["aprendo","aprendí","aprender"]],re:["","","Du hast dich im Satz verhaspelt und willst dich kurz für deine Fehler entschuldigen.",["¿Le provoca un tinto?","Mañana vamos a visitar a la abuela.","¿Cómo así?"]]},
+  {es:"Entiendo más de lo que puedo decir.",de:"Ich verstehe mehr, als ich sagen kann.",ex:"Hablo poquito, pero entiendo más de lo que puedo decir.",exde:"Ich spreche wenig, aber ich verstehe mehr, als ich sagen kann.",
+   gap:["puedo",["puede","puedes","poder"]],re:["","","Die Familie fragt, ob du überhaupt etwas verstehst, weil du so still bist.",["¡Qué rico!","¿Nos trae la cuenta, por favor?","Con permiso."]]},
+  {es:"No sé cómo se dice.",de:"Ich weiss nicht, wie man das sagt.",ex:"Es como… ay, no sé cómo se dice. Giuliana, ¿me ayudas?",exde:"Es ist wie… ach, ich weiss nicht, wie man das sagt. Giuliana, hilfst du mir?",
+   gap:["sé",["sabe","supe","conozco"]],re:["","","Mitten im Satz fehlt dir ein Wort.",["Me siento como en casa.","¿Y si vamos mañana?","Me encantó."]]},
+  {es:"Un momento, déjeme pensar.",de:"Einen Moment, lassen Sie mich überlegen.",ex:"Un momento, déjeme pensar… ¡Ah, ya sé!",exde:"Einen Moment, lassen Sie mich überlegen… Ah, jetzt weiss ich's!",
+   co:"Zu Giuliana: <i>déjame pensar</i>. Kurz und sehr natürlich: <i>Mmm, a ver…</i> (mal sehen…).",
+   gap:["déjeme",["dejo","dejé","deja"]],re:["El tío","A ver, ¿cuál es la capital de Suiza?","Mal sehen, was ist die Hauptstadt der Schweiz?",["¡Por la familia!","Ya estoy lleno, gracias.","¿Me pasa la sal, por favor?"]]},
+  {es:"Es una cosa para cortar.",de:"Das ist ein Ding zum Schneiden.",ex:"No sé la palabra. Es una cosa para cortar… ¡ah, un cuchillo!",exde:"Ich weiss das Wort nicht. Das ist ein Ding zum Schneiden… ah, ein Messer!",
+   pat:"Es una cosa para + Infinitiv = Das ist ein Ding zum… Auch: <i>Es como…</i> (Es ist wie…), <i>Es lo contrario de…</i> (Es ist das Gegenteil von…)",
+   gap:["cosa",["casa","coso","cosas"]],re:["","","Du brauchst ein Messer, aber «cuchillo» fällt dir nicht ein.",["Tiene razón.","Soy de Suiza.","Que descanse."]]},
+  {es:"¿Se dice así?",de:"Sagt man das so?",ex:"«Estoy lleno»… ¿se dice así?",exde:"«Ich bin satt»… sagt man das so?",
+   co:"Kolumbianer korrigieren gern und freundlich, wenn man sie darum bittet. Noch direkter: <i>Corríjame, por favor.</i>",
+   gap:["así",["acá","eso","allá"]],re:["","","Du hast einen Satz gesagt und bist nicht sicher, ob er richtig war.",["¿Le provoca un tinto?","Con permiso.","Me encanta Colombia."]]},
+  {es:"Giuliana, ¿me ayudas?",de:"Giuliana, hilfst du mir?",ex:"Giuliana, ¿me ayudas? No sé cómo se dice.",exde:"Giuliana, hilfst du mir? Ich weiss nicht, wie man das sagt.",
+   co:"Zu Giuliana in der tú-Form: <i>¿me ayudas?</i> Zur Familie: <i>¿me ayuda?</i>",
+   gap:["ayudas",["ayuda","ayudo","ayudé"]],re:["","","Du steckst im Gespräch fest und Giuliana sitzt neben dir.",["¡Qué rico!","Tuve que trabajar mucho antes del viaje.","¿Dónde puedo dejar mis cosas?"]]}
+ ]}],
+ dialog:{title:"Die Abuela erzählt zu schnell",me:"Tú",lines:[
+  ["La abuela","Mijo, ¿usted ya probó el ajiaco de mi hija? Es que ella le echa guascas y…","Mein Lieber, haben Sie schon den Ajiaco meiner Tochter probiert? Sie gibt nämlich Guascas hinein und…"],
+  ["Tú","Perdón, no entendí. ¿Puede hablar más despacio, por favor?","Entschuldigung, ich habe nicht verstanden. Können Sie bitte langsamer sprechen?"],
+  ["La abuela","¡Claro, mijo! ¿Ya-pro-bó-el-a-jia-co?","Klar, mein Lieber! Ha-ben-Sie-den-A-jia-co-pro-biert?"],
+  ["Tú","¡Sí, y me encantó! Pero… ¿qué significa «guascas»?","Ja, und er hat mir sehr gefallen! Aber… was bedeutet «Guascas»?"],
+  ["La abuela","Es una hierba. Sin guascas no es ajiaco.","Das ist ein Kraut. Ohne Guascas ist es kein Ajiaco."],
+  ["Tú","Ah, es como… no sé cómo se dice. Giuliana, ¿me ayudas?","Ah, das ist wie… ich weiss nicht, wie man das sagt. Giuliana, hilfst du mir?"],
+  ["Giuliana","Es una planta para cocinar, amor. Como el perejil.","Eine Pflanze zum Kochen, Schatz. Wie Petersilie."],
+  ["Tú","¡Ah, ya entiendo! Perdón, todavía estoy aprendiendo.","Ah, jetzt verstehe ich! Entschuldigung, ich lerne noch."],
+  ["La abuela","¡Pero habla muy bien, mijo!","Aber Sie sprechen sehr gut, mein Lieber!"]],
+  gloss:"<b>mijo</b> = mein Lieber (von <i>mi hijo</i>) · <b>echar</b> = hineingeben · <b>guascas</b> = Kraut, ohne das es keinen Ajiaco gibt · <b>perejil</b> = Petersilie · <b>ya entiendo</b> = jetzt verstehe ich"}
+},
+{id:"yo",name:"Mi historia",de:"Von dir, Giuliana und deinem Spanisch erzählen",groups:[
+ {id:"quien",name:"Wer ich bin",de:"Sich der Familie vorstellen",h:205,items:[
+  {es:"Mucho gusto, soy el novio de Giuliana.",de:"Freut mich, ich bin Giulianas Freund.",ex:"Buenas tardes. Mucho gusto, soy el novio de Giuliana.",exde:"Guten Tag. Freut mich, ich bin Giulianas Freund.",
+   co:"Zur Begrüssung bekommen Frauen meist ein Küsschen auf die rechte Wange, Männern gibt man die Hand.",
+   gap:["novio",["novia","esposo","hermano"]],re:["La tía","¿Y este muchacho tan simpático quién es?","Und wer ist dieser sympathische junge Mann?",["¿Cómo así?","Ya estoy lleno, gracias.","Tuve que trabajar mucho antes del viaje."]]},
+  {es:"Soy de Suiza.",de:"Ich komme aus der Schweiz.",ex:"Soy de Suiza. Allá hace mucho frío ahora.",exde:"Ich komme aus der Schweiz. Dort ist es jetzt sehr kalt.",
+   co:"<i>allá</i> = dort (weit weg), <i>acá</i> = hier: in Kolumbien viel häufiger als <i>ahí / aquí</i>.",
+   gap:["de",["en","a","del"]],re:["El abuelo","¿Y usted de dónde es?","Und woher kommen Sie?",["Con permiso.","¡Por la familia!","¿Me lo puede repetir, por favor?"]]},
+  {es:"En Suiza hablamos alemán.",de:"In der Schweiz sprechen wir Deutsch.",ex:"En Suiza hablamos alemán, francés e italiano. Yo hablo alemán.",exde:"In der Schweiz sprechen wir Deutsch, Französisch und Italienisch. Ich spreche Deutsch.",
+   co:"Vor <i>i-</i> wird <i>y</i> zu <b>e</b>: <i>francés e italiano</i>.",
+   gap:["hablamos",["hablaron","hablas","hablar"]],re:["El primo","¿Y en Suiza qué idioma hablan?","Und welche Sprache spricht man in der Schweiz?",["Me encantó.","¿Le ayudo con algo?","Que descanse."]]},
+  {es:"Estoy muy feliz de estar aquí.",de:"Ich bin sehr glücklich, hier zu sein.",ex:"Estoy muy feliz de estar aquí con ustedes.",exde:"Ich bin sehr glücklich, hier bei euch zu sein.",
+   co:"<i>ustedes</i> = ihr / Sie alle. In Kolumbien gibt es kein <i>vosotros</i>.",
+   gap:["estar",["ser","estoy","está"]],re:["La mamá","¡Qué alegría tenerlo acá en la casa!","Wie schön, Sie hier bei uns zu haben!",["¿Se dice así?","Ayer fui a Monserrate.","¿Nos trae la cuenta, por favor?"]]},
+  {es:"Me encanta Colombia.",de:"Ich liebe Kolumbien.",ex:"Me encanta Colombia: la gente, la comida, la música…",exde:"Ich liebe Kolumbien: die Leute, das Essen, die Musik…",
+   co:"<i>me encanta</i> funktioniert wie gustar. Plural: <i>me encantan las arepas</i>.",
+   gap:["encanta",["encantan","encanto","encantas"]],re:["El abuelo","¿Y qué tal le ha parecido Colombia?","Und wie gefällt Ihnen Kolumbien bisher?",["¿Cómo se dice esto en español?","Ya estoy lleno, gracias.","Con permiso."]]}
+ ]},
+ {id:"espanol",name:"Spanisch und Giuliana",de:"Warum und seit wann du Spanisch lernst",h:330,items:[
+  {es:"Aprendo español desde que conocí a Giuliana.",de:"Ich lerne Spanisch, seit ich Giuliana kennengelernt habe.",ex:"Aprendo español desde que conocí a Giuliana, hace dos meses.",exde:"Ich lerne Spanisch, seit ich Giuliana kennengelernt habe, vor zwei Monaten.",
+   pat:"desde que + Indefinido = seit (einem Ereignis)",g:["indef","<b>conocí</b> = ich habe kennengelernt. Indefinido von <i>conocer</i>. Vor Personen steht <b>a</b>: <i>conocí a Giuliana</i>."],
+   gap:["conocí",["conoció","conociste","conocer"]],syn:"k1",re:["La tía","¿Y usted desde cuándo aprende español?","Und seit wann lernen Sie Spanisch?",["Me siento como en casa.","¿Le provoca un tinto?","Que descanse."]]},
+  {es:"Llevo dos meses aprendiendo español.",de:"Ich lerne seit zwei Monaten Spanisch.",ex:"Llevo dos meses aprendiendo español, así que tengan paciencia.",exde:"Ich lerne seit zwei Monaten Spanisch, also haben Sie Geduld mit mir.",
+   pat:"llevar + Zeitdauer + Gerundio = seit … etwas tun",co:"Sehr natürlich in Kolumbien. Auch möglich: <i>Hace dos meses que aprendo español.</i>",
+   gap:["Llevo",["Tengo","Estoy","Hago"]],syn:"k1",re:["El papá","¿Hace cuánto está aprendiendo español?","Wie lange lernen Sie schon Spanisch?",["¡Qué rico!","¿Dónde puedo dejar mis cosas?","Con permiso."]]},
+  {es:"Tenía una muy buena motivación para aprender español.",de:"Ich hatte eine sehr gute Motivation, Spanisch zu lernen.",ex:"Tenía una muy buena motivación para aprender español: ¡Giuliana!",exde:"Ich hatte eine sehr gute Motivation, Spanisch zu lernen: Giuliana!",
+   g:["imperf","<b>tenía</b> = ich hatte. Imperfecto für einen Zustand in der Vergangenheit."],
+   gap:["Tenía",["Tuvo","Tenías","Tener"]],re:["El abuelo","¿Y por qué decidió aprender español?","Und warum haben Sie beschlossen, Spanisch zu lernen?",["Ya estoy lleno, gracias.","¿Cómo así?","¿Me pasa la sal, por favor?"]]},
+  {es:"Giuliana es mi mejor profesora.",de:"Giuliana ist meine beste Lehrerin.",ex:"Giuliana es mi mejor profesora, pero a veces se ríe de mí.",exde:"Giuliana ist meine beste Lehrerin, aber manchmal lacht sie über mich.",
+   gap:["mejor",["mayor","bueno","más"]],re:["La mamá","¿Y quién le enseña español?","Und wer bringt Ihnen Spanisch bei?",["Soy de Suiza.","Con permiso.","¿Y si vamos mañana?"]]},
+  {es:"Mi meta es hablar con ustedes sin ayuda.",de:"Mein Ziel ist es, ohne Hilfe mit euch zu sprechen.",ex:"Mi meta es hablar con ustedes sin ayuda. ¡Todavía me falta!",exde:"Mein Ziel ist es, ohne Hilfe mit euch zu sprechen. Da fehlt noch einiges!",
+   gap:["meta",["mente","mesa","media"]],re:["El papá","¿Y usted qué quiere lograr con el español?","Und was möchten Sie mit dem Spanisch erreichen?",["¡Qué rico!","¿Le ayudo con algo?","¿Cómo se llama este plato?"]]},
+  {es:"Todavía me falta mucho.",de:"Mir fehlt noch viel.",ex:"Gracias, pero todavía me falta mucho.",exde:"Danke, aber mir fehlt noch viel.",
+   co:"Bescheidene Antwort auf ein Kompliment. <i>faltar</i> funktioniert wie gustar: <i>me falta</i>.",
+   gap:["falta",["faltan","falto","faltas"]],re:["La abuela","¡Ay, pero qué bien habla español!","Ach, wie gut Sie Spanisch sprechen!",["¿Me pasa la sal, por favor?","¿Cómo así?","Mañana vamos a visitar a la abuela."]]}
+ ]}],
+ dialog:{title:"Der erste Abend bei der Familie",me:"Tú",lines:[
+  ["La mamá","¡Bienvenido! Siga, siga. Siéntese.","Willkommen! Kommen Sie rein. Setzen Sie sich."],
+  ["Tú","Muchas gracias por recibirme. Mucho gusto, soy el novio de Giuliana.","Vielen Dank, dass Sie mich aufnehmen. Freut mich, ich bin Giulianas Freund."],
+  ["El papá","¡Mucho gusto! ¿Y usted habla español?","Freut mich! Und sprechen Sie Spanisch?"],
+  ["Tú","Un poquito. Llevo dos meses aprendiendo español.","Ein bisschen. Ich lerne seit zwei Monaten Spanisch."],
+  ["La mamá","¿Dos meses nada más? ¡Pero habla muy bien!","Nur zwei Monate? Aber Sie sprechen sehr gut!"],
+  ["Tú","Gracias, pero todavía me falta mucho. Aprendo español desde que conocí a Giuliana.","Danke, aber mir fehlt noch viel. Ich lerne Spanisch, seit ich Giuliana kennengelernt habe."],
+  ["El papá","¿Y por qué tan juicioso?","Und warum so fleissig?"],
+  ["Tú","Tenía una muy buena motivación para aprender español.","Ich hatte eine sehr gute Motivation, Spanisch zu lernen."],
+  ["Giuliana","¡Ay, qué lindo!","Oh, wie süss!"],
+  ["Tú","Y Giuliana es mi mejor profesora. Estoy muy feliz de estar aquí con ustedes.","Und Giuliana ist meine beste Lehrerin. Ich bin sehr glücklich, hier bei euch zu sein."]],
+  gloss:"<b>siga</b> = kommen Sie rein (kolumbianisch) · <b>siéntese</b> = setzen Sie sich · <b>nada más</b> = nur · <b>juicioso</b> = fleissig, brav (kolumbianisch)"}
+},
+{id:"pat",name:"Patrones",de:"Satzmuster: einmal lernen, immer wieder verwenden",groups:[
+ {id:"pedir",name:"Bestellen und bitten",de:"Im Restaurant und am Tisch",h:30,items:[
+  {es:"¿Me regala un tinto, por favor?",de:"Kann ich bitte einen schwarzen Kaffee haben?",ex:"Buenas. ¿Me regala un tinto y un pandebono, por favor?",exde:"Guten Tag. Kann ich bitte einen schwarzen Kaffee und ein Pandebono haben?",
+   pat:"¿Me regala…? = Kann ich … haben? (wörtlich: Schenken Sie mir…?)",co:"In Kolumbien sagt man <i>¿Me regala…?</i>, auch wenn man bezahlt. <i>¿Me pones…?</i> ist typisch für Spanien. <i>tinto</i> = kleiner schwarzer Kaffee, nicht Rotwein!",
+   gap:["regala",["regalo","regaló","regalar"]],re:["El mesero","Buenos días, ¿qué le provoca?","Guten Morgen, worauf haben Sie Lust?",["Me siento como en casa.","Todavía me falta mucho.","Que descanse."]]},
+  {es:"Para mí, un ajiaco, por favor.",de:"Für mich einen Ajiaco, bitte.",ex:"—¿Y para usted? —Para mí, un ajiaco, por favor.",exde:"«Und für Sie?» «Für mich einen Ajiaco, bitte.»",
+   pat:"Para mí… = Für mich…",co:"<i>ajiaco</i> = Hühnersuppe mit drei Sorten Kartoffeln, das Gericht von Bogotá. Dazu Kapern, Rahm und Avocado.",
+   gap:["mí",["mi","me","yo"]],re:["El mesero","¿Y para usted, señor?","Und für Sie, mein Herr?",["Con permiso.","¿Cómo así?","Soy de Suiza."]]},
+  {es:"Quisiera probar algo típico.",de:"Ich möchte gerne etwas Typisches probieren.",ex:"No conozco la comida de acá. Quisiera probar algo típico.",exde:"Ich kenne das Essen hier nicht. Ich möchte gerne etwas Typisches probieren.",
+   pat:"Quisiera + Infinitiv = Ich möchte gerne… (höflich)",
+   gap:["Quisiera",["Quiere","Quise","Quieres"]],re:["El mesero","¿Ya sabe qué va a pedir?","Wissen Sie schon, was Sie bestellen?",["Me encantó.","Giuliana, ¿me ayudas?","Que descanse."]]},
+  {es:"¿Me pasa la sal, por favor?",de:"Können Sie mir bitte das Salz reichen?",ex:"Perdón, ¿me pasa la sal, por favor? Gracias.",exde:"Entschuldigung, können Sie mir bitte das Salz reichen? Danke.",
+   pat:"¿Me pasa…? = Reichen Sie mir…?",co:"Zu Giuliana: <i>¿Me pasas…?</i>",
+   gap:["pasa",["paso","pasó","pase"]],re:["","","Beim Essen steht das Salz am anderen Ende des Tisches.",["Me encanta Colombia.","Tuve que trabajar mucho antes del viaje.","¿Cómo así?"]]},
+  {es:"¿Nos trae la cuenta, por favor?",de:"Bringen Sie uns bitte die Rechnung?",ex:"Todo estuvo delicioso. ¿Nos trae la cuenta, por favor?",exde:"Alles war köstlich. Bringen Sie uns bitte die Rechnung?",
+   pat:"¿Nos trae…? = Bringen Sie uns…?",co:"Oft fragt die Bedienung dann: <i>¿Le incluyo el servicio?</i> Das ist das freiwillige Trinkgeld von rund 10 %.",
+   gap:["trae",["trajo","traigo","traer"]],re:["","","Ihr seid im Restaurant fertig mit Essen und wollt bezahlen.",["Me siento como en casa.","¿Le provoca un tinto?","Soy de Suiza."]]}
+ ]},
+ {id:"planes",name:"Pläne",de:"Was du musst, willst und vorhast",h:150,items:[
+  {es:"Tengo que llamar a mi mamá.",de:"Ich muss meine Mutter anrufen.",ex:"Ya vuelvo, tengo que llamar a mi mamá en Suiza.",exde:"Bin gleich zurück, ich muss meine Mutter in der Schweiz anrufen.",
+   pat:"Tengo que + Infinitiv = Ich muss…",
+   gap:["que",["de","a","para"]],re:["Giuliana","¿Vienes? Ya vamos a comer.","Kommst du? Wir essen gleich.",["¡Por la familia!","Soy de Suiza.","¿Nos trae la cuenta, por favor?"]]},
+  {es:"Mañana vamos a visitar a la abuela.",de:"Morgen besuchen wir die Grossmutter.",ex:"Mañana vamos a visitar a la abuela. ¡Voy a llevar chocolate suizo!",exde:"Morgen besuchen wir die Grossmutter. Ich bringe Schweizer Schokolade mit!",
+   pat:"Voy / vamos a + Infinitiv = Ich werde / wir werden…",g:["ira","<b>vamos a visitar</b> = wir werden besuchen. Zukunft mit <i>ir a</i> + Infinitiv."],
+   gap:["vamos",["fuimos","vemos","iban"]],re:["La mamá","¿Y qué van a hacer mañana?","Und was macht ihr morgen?",["Perdón, no entendí.","Ya estoy lleno, gracias.","Me encantó."]]},
+  {es:"Quiero aprender a bailar salsa.",de:"Ich will Salsa tanzen lernen.",ex:"Quiero aprender a bailar salsa. ¿Alguien me enseña?",exde:"Ich will Salsa tanzen lernen. Bringt es mir jemand bei?",
+   pat:"Quiero + Infinitiv = Ich will…",co:"<i>aprender <b>a</b></i> + Infinitiv: das <i>a</i> nicht vergessen.",
+   gap:["aprender",["aprendo","aprendí","aprenda"]],re:["La prima","¿Usted sabe bailar salsa?","Können Sie Salsa tanzen?",["¿Me pasa la sal, por favor?","Con permiso.","Soy de Suiza."]]},
+  {es:"Me gustaría conocer el centro.",de:"Ich würde gerne das Zentrum kennenlernen.",ex:"Me gustaría conocer el centro y subir a Monserrate.",exde:"Ich würde gerne das Zentrum kennenlernen und auf den Monserrate gehen.",
+   pat:"Me gustaría + Infinitiv = Ich würde gerne…",co:"<i>conocer</i> heisst auch: einen Ort zum ersten Mal besuchen.",
+   gap:["gustaría",["gustan","gustó","gustas"]],re:["El papá","¿Qué quiere hacer estos días en Bogotá?","Was möchten Sie in diesen Tagen in Bogotá machen?",["Ya estoy lleno, gracias.","¿Cómo así?","Que descanse."]]}
+ ]},
+ {id:"opinion",name:"Meinung",de:"Sagen, was du denkst",h:265,items:[
+  {es:"Me parece que es una buena idea.",de:"Ich finde, das ist eine gute Idee.",ex:"¿Ir a la finca el domingo? Me parece que es una buena idea.",exde:"Am Sonntag aufs Landhaus fahren? Ich finde, das ist eine gute Idee.",
+   pat:"Me parece que… = Ich finde, dass… / Mir scheint, dass…",co:"<i>finca</i> = Landhaus. Viele Familien in Bogotá fahren am Wochenende <i>a tierra caliente</i>, ins Warme.",
+   gap:["parece",["parezco","pareces","parecen"]],re:["La tía","¿Y si nos vamos todos a la finca el domingo?","Und wenn wir am Sonntag alle aufs Landhaus fahren?",["Perdón, no entendí.","Soy de Suiza.","¿Dónde puedo dejar mis cosas?"]]},
+  {es:"Yo creo que va a llover.",de:"Ich glaube, es wird regnen.",ex:"Mejor llevemos sombrilla. Yo creo que va a llover.",exde:"Nehmen wir besser einen Schirm mit. Ich glaube, es wird regnen.",
+   pat:"Yo creo que… = Ich glaube, dass…",co:"In Bogotá regnet es oft am Nachmittag. <i>sombrilla</i> = Regenschirm.",
+   gap:["creo",["cree","crees","creer"]],re:["Giuliana","¿Salimos sin chaqueta?","Gehen wir ohne Jacke raus?",["¡Qué rico!","Mucho gusto, soy el novio de Giuliana.","Con permiso."]]},
+  {es:"Para mí, el ajiaco es lo mejor.",de:"Für mich ist Ajiaco das Beste.",ex:"La bandeja paisa es rica, pero para mí, el ajiaco es lo mejor.",exde:"Die Bandeja paisa ist lecker, aber für mich ist Ajiaco das Beste.",
+   pat:"Para mí… = Für mich… / Meiner Meinung nach…",
+   gap:["mejor",["mayor","bien","más"]],re:["El abuelo","¿Qué es lo que más le gusta de la comida colombiana?","Was mögen Sie am kolumbianischen Essen am meisten?",["Perdón, no entendí.","Que descanse.","¿Le ayudo con algo?"]]},
+  {es:"Tiene razón.",de:"Sie haben recht.",ex:"Tiene razón, acá el café es mucho mejor.",exde:"Sie haben recht, hier ist der Kaffee viel besser.",
+   pat:"tener razón = recht haben",co:"Zu Giuliana: <i>Tienes razón</i>.",
+   gap:["razón",["verdad","cierto","ración"]],re:["El papá","El café colombiano es el mejor del mundo.","Der kolumbianische Kaffee ist der beste der Welt.",["¿Me lo puede repetir, por favor?","¿Dónde puedo dejar mis cosas?","Que descanse."]]}
+ ]},
+ {id:"proponer",name:"Vorschlagen",de:"Etwas vorschlagen und einladen",h:95,items:[
+  {es:"¿Le provoca un tinto?",de:"Haben Sie Lust auf einen Kaffee?",ex:"Voy a hacer café. ¿Le provoca un tinto?",exde:"Ich mache Kaffee. Haben Sie Lust auf einen?",
+   pat:"¿Le / te provoca…? = Haben Sie / hast du Lust auf…? (kolumbianisch)",co:"<i>provocar</i> = Lust machen. Entspricht <i>¿Tienes ganas de…?</i> Zu Giuliana: <i>¿Te provoca…?</i>",
+   gap:["provoca",["provoco","provocó","provocan"]],re:["","","Du machst in der Küche Kaffee und die Mamá kommt herein.",["Todavía me falta mucho.","¿Se dice así?","Ayer fui a Monserrate."]]},
+  {es:"¿Tienes ganas de salir esta noche?",de:"Hast du Lust, heute Abend auszugehen?",ex:"Giuliana, ¿tienes ganas de salir esta noche? Podemos ir a bailar.",exde:"Giuliana, hast du Lust, heute Abend auszugehen? Wir können tanzen gehen.",
+   pat:"¿Tienes ganas de + Infinitiv? = Hast du Lust zu…?",co:"tú-Form, für Giuliana. Zur Familie: <i>¿Tiene ganas de…?</i>",
+   gap:["ganas",["gana","gusto","hambre"]],re:["","","Es ist Freitagabend und du möchtest mit Giuliana ausgehen.",["Muchas gracias por recibirme.","Soy de Suiza.","¿Me pasa la sal, por favor?"]]},
+  {es:"¿Qué les parece si cocino algo suizo?",de:"Was haltet ihr davon, wenn ich etwas Schweizerisches koche?",ex:"¿Qué les parece si el sábado cocino algo suizo? ¿Una fondue?",exde:"Was haltet ihr davon, wenn ich am Samstag etwas Schweizerisches koche? Ein Fondue?",
+   pat:"¿Qué te / le / les parece si…? = Was hältst du / halten Sie / haltet ihr davon, wenn…?",co:"<i>les</i> = euch / Ihnen allen. Nach <i>si</i> steht das Presente.",
+   gap:["parece",["parecen","parezco","pareces"]],re:["","","Du möchtest der Familie als Dankeschön etwas aus der Schweiz kochen.",["Perdón, no entendí.","Tiene razón.","Que descanse."]]},
+  {es:"¿Y si vamos mañana?",de:"Und wenn wir morgen gehen?",ex:"Hoy está lloviendo mucho. ¿Y si vamos mañana a Monserrate?",exde:"Heute regnet es stark. Und wenn wir morgen auf den Monserrate gehen?",
+   pat:"¿Y si…? = Und wenn…? / Wie wärs, wenn…?",
+   gap:["si",["sí","se","no"]],re:["Giuliana","Ay, hoy está lloviendo mucho para subir a Monserrate.","Oh, heute regnet es zu stark, um auf den Monserrate zu gehen.",["Mucho gusto, soy el novio de Giuliana.","¡Qué rico!","Con permiso."]]}
+ ]},
+ {id:"pasado",name:"Von gestern erzählen",de:"Die Vergangenheit, einfach gehalten",h:185,items:[
+  {es:"Ayer fui a Monserrate.",de:"Gestern war ich auf dem Monserrate.",ex:"Ayer fui a Monserrate con Giuliana. ¡Qué vista tan linda!",exde:"Gestern war ich mit Giuliana auf dem Monserrate. Was für eine schöne Aussicht!",
+   pat:"Fui a + Ort / Infinitiv = Ich ging … / Ich war …",g:["indef","<b>fui</b> = ich ging / ich war. Indefinido von <i>ir</i> (und <i>ser</i>)."],co:"<i>Monserrate</i>: der Hausberg von Bogotá, 3152 m hoch.",
+   gap:["fui",["fue","fuiste","ir"]],re:["La abuela","¿Y qué hicieron ayer?","Und was habt ihr gestern gemacht?",["¿Le provoca un tinto?","Con permiso.","¿Me pasa la sal, por favor?"]]},
+  {es:"Tuve que trabajar mucho antes del viaje.",de:"Ich musste vor der Reise viel arbeiten.",ex:"Estoy cansado porque tuve que trabajar mucho antes del viaje.",exde:"Ich bin müde, weil ich vor der Reise viel arbeiten musste.",
+   pat:"Tuve que + Infinitiv = Ich musste…",g:["indef","<b>tuve</b> = ich hatte / musste. Indefinido von <i>tener</i>, unregelmässig."],
+   gap:["Tuve",["Tuvo","Tuviste","Tener"]],re:["La mamá","Mijo, lo veo como cansadito.","Mein Lieber, Sie sehen etwas müde aus.",["¡Por la familia!","¿Y si vamos mañana?","Me encanta Colombia."]]},
+  {es:"Estuve todo el día con la familia.",de:"Ich war den ganzen Tag mit der Familie zusammen.",ex:"Ayer estuve todo el día con la familia de Giuliana. ¡Comimos muchísimo!",exde:"Gestern war ich den ganzen Tag bei Giulianas Familie. Wir haben riesig viel gegessen!",
+   pat:"Estuve en / con… = Ich war in / mit…",g:["indef","<b>estuve</b> = ich war. Indefinido von <i>estar</i>, unregelmässig."],
+   gap:["Estuve",["Estuvo","Estuviste","Estar"]],re:["Un amigo de Giuliana","¿Y qué hiciste ayer?","Und was hast du gestern gemacht?",["¿Le ayudo con algo?","¿Me regala un tinto, por favor?","Que descanse."]]},
+  {es:"Me encantó.",de:"Es hat mir sehr gefallen.",ex:"Gracias por el paseo, me encantó.",exde:"Danke für den Ausflug, es hat mir sehr gefallen.",
+   g:["indef","<b>encantó</b> = hat sehr gefallen. Indefinido, funktioniert wie gustar."],co:"Plural: <i>me encantaron</i> (z.B. <i>las arepas</i>).",
+   gap:["encantó",["encanté","encantaste","encantar"]],re:["La tía","¿Y qué tal el paseo a Villa de Leyva?","Und wie war der Ausflug nach Villa de Leyva?",["Perdón, no entendí.","Con permiso.","¿Dónde puedo dejar mis cosas?"]]}
+ ]}],
+ dialog:{title:"Im Restaurant mit der Familie",me:"Tú",lines:[
+  ["El mesero","Buenas tardes. ¿Qué les provoca?","Guten Tag. Worauf haben Sie Lust?"],
+  ["La mamá","Para mí, una bandeja paisa.","Für mich eine Bandeja paisa."],
+  ["Tú","No conozco la comida de acá. Quisiera probar algo típico.","Ich kenne das Essen hier nicht. Ich möchte gerne etwas Typisches probieren."],
+  ["El mesero","Le recomiendo el ajiaco. Es el plato de Bogotá.","Ich empfehle Ihnen den Ajiaco. Das ist das Gericht von Bogotá."],
+  ["Tú","Perfecto. Para mí, un ajiaco, por favor. ¿Y me regala un jugo de lulo?","Perfekt. Für mich einen Ajiaco, bitte. Und kann ich einen Lulo-Saft haben?"],
+  ["El papá","¿Y qué quiere hacer mañana?","Und was möchten Sie morgen machen?"],
+  ["Tú","Me gustaría conocer el centro. ¿Qué les parece si vamos todos juntos?","Ich würde gerne das Zentrum kennenlernen. Was haltet ihr davon, wenn wir alle zusammen gehen?"],
+  ["La mamá","Mmm… yo creo que va a llover.","Mmm… ich glaube, es wird regnen."],
+  ["Tú","¿Y si vamos por la mañana? Ayer fui a Monserrate y solo llovió por la tarde.","Und wenn wir am Morgen gehen? Gestern war ich auf dem Monserrate und es hat nur am Nachmittag geregnet."],
+  ["El papá","Tiene razón. ¡Listo, mañana vamos!","Sie haben recht. Abgemacht, morgen gehen wir!"]],
+  gloss:"<b>bandeja paisa</b> = grosser Teller mit Bohnen, Reis, Fleisch, Ei und Avocado · <b>lulo</b> = säuerliche Frucht, typisch als Saft · <b>le recomiendo</b> = ich empfehle Ihnen · <b>¡Listo!</b> = Abgemacht!"}
+},
+{id:"fam",name:"En familia",de:"Zu Gast bei Giulianas Familie, in der usted-Form",groups:[
+ {id:"mesa",name:"Am Tisch",de:"Loben, ablehnen, nachfragen",h:45,items:[
+  {es:"¡Qué rico!",de:"Wie lecker!",ex:"¡Qué rico este ajiaco! ¿Usted lo preparó?",exde:"Wie lecker dieser Ajiaco! Haben Sie ihn gemacht?",
+   co:"<i>rico</i> = lecker. Für die Köchin das schönste Kompliment. Noch stärker: <i>¡Está delicioso!</i>",
+   gap:["rico",["caro","listo","rato"]],re:["La mamá","¿Le gustó la sopa?","Hat Ihnen die Suppe geschmeckt?",["¿Cómo así?","Con permiso.","Soy de Suiza."]]},
+  {es:"Ya estoy lleno, gracias.",alt:["Ya estoy llena, gracias."],de:"Ich bin schon satt, danke.",ex:"Todo estuvo delicioso, pero ya estoy lleno, gracias.",exde:"Alles war köstlich, aber ich bin schon satt, danke.",
+   co:"Kolumbianische Mamás schöpfen gern nach. Ablehnen ist okay, am besten mit einem Kompliment davor.",
+   gap:["lleno",["lleva","lento","listo"]],re:["La mamá","¿Le sirvo un poquito más?","Darf ich Ihnen noch ein bisschen nachschöpfen?",["Mucho gusto, soy el novio de Giuliana.","¿Y si vamos mañana?","¿Qué significa «chévere»?"]]},
+  {es:"¿Cómo se llama este plato?",de:"Wie heisst dieses Gericht?",ex:"Está buenísimo. ¿Cómo se llama este plato?",exde:"Das ist super lecker. Wie heisst dieses Gericht?",
+   gap:["llama",["llamo","llaman","llamó"]],re:["","","Ein Gericht schmeckt dir sehr, aber du weisst nicht, was es ist.",["Que descanse.","Tuve que trabajar mucho antes del viaje.","Soy de Suiza."]]},
+  {es:"¿Me enseña a prepararlo?",de:"Bringen Sie mir bei, wie man es zubereitet?",ex:"Este ajiaco está delicioso. ¿Me enseña a prepararlo?",exde:"Dieser Ajiaco ist köstlich. Bringen Sie mir bei, wie man ihn zubereitet?",
+   co:"Damit gewinnst du jede kolumbianische Mamá. <i>lo</i> = es (el ajiaco), angehängt an den Infinitiv.",
+   gap:["enseña",["enseño","enseñó","enseñar"]],re:["La mamá","Este ajiaco es receta de mi mamá.","Dieser Ajiaco ist ein Rezept meiner Mutter.",["Con permiso.","¿Cómo así?","Yo creo que va a llover."]]},
+  {es:"¡Por la familia!",de:"Auf die Familie!",ex:"Quiero brindar por ustedes. ¡Por la familia! ¡Salud!",exde:"Ich möchte auf euch anstossen. Auf die Familie! Prost!",
+   co:"<i>brindar por</i> = anstossen auf. Beim Anstossen schaut man sich in die Augen.",
+   gap:["familia",["famosa","fama","feria"]],re:["","","Beim Familienessen heben alle das Glas und schauen dich an.",["¿Me lo puede repetir, por favor?","No sé cómo se dice.","¿Dónde puedo dejar mis cosas?"]]}
+ ]},
+ {id:"casa",name:"Zu Gast im Haus",de:"Danken, helfen, sich bewegen",h:120,items:[
+  {es:"Muchas gracias por recibirme.",de:"Vielen Dank, dass Sie mich aufnehmen.",ex:"Muchas gracias por recibirme en su casa. Son muy amables.",exde:"Vielen Dank, dass Sie mich bei sich aufnehmen. Sie sind sehr freundlich.",
+   co:"<i>por</i> + Infinitiv = dafür, dass… Ein Satz für die erste Begrüssung und für den Abschied.",
+   gap:["recibirme",["recibirte","recibo","recibió"]],re:["La mamá","¡Bienvenido! Siéntase como en su casa.","Willkommen! Fühlen Sie sich wie zu Hause.",["Yo creo que va a llover.","¿Cómo así?","Ayer fui a Monserrate."]]},
+  {es:"Me siento como en casa.",de:"Ich fühle mich wie zu Hause.",ex:"Gracias por todo. Me siento como en casa.",exde:"Danke für alles. Ich fühle mich wie zu Hause.",
+   gap:["siento",["sienta","sientes","sentir"]],re:["La abuela","¿Se ha sentido bien acá con nosotros?","Haben Sie sich wohl gefühlt hier bei uns?",["¿Me pasa la sal, por favor?","No sé cómo se dice.","¿Y si vamos mañana?"]]},
+  {es:"¿Le ayudo con algo?",de:"Kann ich Ihnen bei etwas helfen?",ex:"¿Le ayudo con algo? Puedo lavar los platos.",exde:"Kann ich Ihnen bei etwas helfen? Ich kann abwaschen.",
+   co:"Gäste dürfen oft nicht helfen, aber fragen kommt sehr gut an. Die Antwort ist meist: <i>No, tranquilo, siéntese.</i>",
+   gap:["ayudo",["ayuda","ayudé","ayudas"]],re:["","","Die Mamá räumt nach dem Essen allein den Tisch ab.",["Soy de Suiza.","¿Cómo así?","Me encantó."]]},
+  {es:"Con permiso.",de:"Entschuldigung, darf ich? (beim Aufstehen oder Vorbeigehen)",ex:"Con permiso, ya vuelvo.",exde:"Entschuldigung, bin gleich zurück.",
+   co:"Sagt man in Kolumbien beim Aufstehen vom Tisch, beim Vorbeigehen und beim Betreten eines Raums. Antwort: <i>Siga</i> oder <i>Pase</i>.",
+   gap:["permiso",["peso","piso","paso"]],re:["","","Du willst vom Tisch aufstehen, um kurz auf die Toilette zu gehen.",["¡Qué rico!","Tiene razón.","Me encanta Colombia."]]},
+  {es:"¿Dónde puedo dejar mis cosas?",de:"Wo kann ich meine Sachen hinstellen?",ex:"Gracias. ¿Dónde puedo dejar mis cosas?",exde:"Danke. Wo kann ich meine Sachen hinstellen?",
+   gap:["dejar",["dejo","deja","dejé"]],re:["","","Du kommst mit dem Koffer bei der Familie an und stehst im Wohnzimmer.",["Ya estoy lleno, gracias.","Me encantó.","Yo creo que va a llover."]]},
+  {es:"Que descanse.",de:"Schlafen Sie gut. / Erholen Sie sich gut.",ex:"Bueno, me voy a dormir. Hasta mañana, que descanse.",exde:"So, ich gehe schlafen. Bis morgen, schlafen Sie gut.",
+   co:"Typischer Gute-Nacht-Gruss in Kolumbien. Zu Giuliana: <i>que descanses</i>.",
+   gap:["descanse",["descansa","descanso","descansé"]],re:["El papá","Bueno, yo ya me voy a acostar.","So, ich gehe jetzt schlafen.",["¡Qué rico!","Para mí, un ajiaco, por favor.","Soy de Suiza."]]}
+ ]}],
+ dialog:{title:"Nach dem Abendessen",me:"Tú",lines:[
+  ["La mamá","¿Le sirvo un poquito más?","Darf ich Ihnen noch ein bisschen nachschöpfen?"],
+  ["Tú","¡Qué rico! Pero ya estoy lleno, gracias. ¿Cómo se llama este plato?","Wie lecker! Aber ich bin schon satt, danke. Wie heisst dieses Gericht?"],
+  ["La mamá","Es sudado de pollo. Receta de mi mamá.","Das ist Sudado de pollo, ein Rezept meiner Mutter."],
+  ["Tú","¿Me enseña a prepararlo?","Bringen Sie mir bei, wie man es zubereitet?"],
+  ["La mamá","¡Claro! Mañana cocinamos juntos.","Klar! Morgen kochen wir zusammen."],
+  ["Tú","Gracias. ¿Le ayudo con algo? Puedo lavar los platos.","Danke. Kann ich Ihnen bei etwas helfen? Ich kann abwaschen."],
+  ["La mamá","No, tranquilo, mijo. Siéntese.","Nein, keine Sorge, mein Lieber. Setzen Sie sich."],
+  ["Tú","Muchas gracias por recibirme. Me siento como en casa.","Vielen Dank, dass Sie mich aufnehmen. Ich fühle mich wie zu Hause."],
+  ["El papá","Bueno, yo ya me voy a acostar. Hasta mañana.","So, ich gehe jetzt schlafen. Bis morgen."],
+  ["Tú","Hasta mañana, que descanse.","Bis morgen, schlafen Sie gut."]],
+  gloss:"<b>le sirvo</b> = ich schöpfe Ihnen · <b>sudado de pollo</b> = geschmortes Huhn mit Kartoffeln · <b>tranquilo</b> = keine Sorge · <b>acostarse</b> = schlafen gehen"}
+}];
+const KALL=flatChunks(KOL);
+renderThemes(KOL,KALL.all,{nav:"knav",box:"kthemes",pre:"k",quiz:"kolQuiz",tips:"k-tipps"});
+chunkQuiz({id:"kolQuiz",all:KALL.all,groups:KALL.groups,qid:"kol",selKey:"kolQuizSel",modeKey:"kolMode",title:"Für Kolumbien üben"});
 
 // Direktlink (z.B. #ira) öffnet den passenden Bereich
 revealFor(decodeURIComponent(location.hash.slice(1)));
